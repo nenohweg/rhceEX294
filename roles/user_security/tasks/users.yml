@@ -1,0 +1,32 @@
+---
+- name: Ensure administrative group {{ admin_group }} exists 
+  ansible.builtin.group:
+    name: "{{ admin_group }}"
+    state: present
+
+- name: create managed user accounts 
+  ansible.builtin.user:
+    name: "{{ item.name }}" 
+    comment: "{{ item.comment }}"
+    groups: "{{ admin_group }}"
+    append: true
+    shell: /bin/bash
+    state: present 
+  loop: "{{ managed_users }}" 
+
+- name: Deploy SSH authorized keys for managed users 
+  ansible.posix.authorized_key:
+   user: "{{ item.name }}"
+   key: "{{ item.ssh_key }}"
+   state: present
+  loop: "{{ managed_users }}"
+
+- name: Allow {{ admin_group }} passwordless sudo access
+  ansible.builtin.copy:
+    content: "%{{ admin_group }} ALL=(ALL) NOPASSWD: ALL\n"
+    dest: "/etc/sudoers.d/{{ admin_group }}"
+    owner: root
+    group: root
+    mode: "0440"
+    validate: "/usr/sbin/visudo -cf %s"
+

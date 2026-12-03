@@ -1,0 +1,9 @@
+---
+# tasks file for user_security
+#---
+- name: Provision groups, users, and sudo access
+  ansible.builtin.import_tasks: users.yml
+
+- name: Harden SSH daemon configuration
+  ansible.builtin.import_tasks: ssh_hardening.yml
+

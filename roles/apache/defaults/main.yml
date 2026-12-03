@@ -1,0 +1,4 @@
+---
+apache_port: 80
+apache_web_root: /var/www/html
+apache_welcome_msg: "Welcome to {{ inventory_hostname }} managed by Ansible!"

@@ -1,0 +1,16 @@
+---
+- name: hello world example 
+  hosts: all
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: task 002
+      ansible.builtin.debug:
+        msg: "hello world"
+
+  
+    - name: task 003
+      ansible.builtin.debug:
+        msg: "Maestro hello world {{ inventory_hostname }}"
+

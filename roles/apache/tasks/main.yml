@@ -1,0 +1,4 @@
+---
+# tasks file for apache
+- name: import tasks for execution
+  ansible.builtin.import_tasks: install.yml

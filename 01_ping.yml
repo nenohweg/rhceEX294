@@ -1,0 +1,9 @@
+ - name: ping all hosts 
+   hosts: all
+   become: True
+   gather_facts: False
+
+
+   tasks:
+     - name: ping all host 
+       ansible.builtin.ping:

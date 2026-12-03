@@ -1,0 +1,11 @@
+---
+- name: Configure users and harden SSH across all nodes
+  hosts: all
+  become: true
+  gather_facts: false
+
+  roles:
+    - role: user_security
+      vars:
+        ssh_password_auth: "yes"   # Keep 'yes' while testing in your lab
+

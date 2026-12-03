@@ -1,0 +1,28 @@
+---
+- name: package config 
+  hosts: all 
+  become: true
+  gather_facts: false
+  
+
+  tasks:
+    - name: install php and mariadb 
+      when: inventory_hostname in groups['webservers']
+      loop:
+        - php
+        - mariadb
+      ansible.builtin.dnf:
+        name: "{{ item }}"
+        state: latest
+
+    - name: install the 'RPM Development tools' package group
+      when: inventory_hostname in groups['dbservers']
+      ansible.builtin.dnf: 
+        name: '@RPM Development Tools'
+        state: latest
+
+    - name: Update all packages 
+      ansible.builtin.dnf:
+        name: '*'
+        state: latest
+

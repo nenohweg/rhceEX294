@@ -1,0 +1,14 @@
+---
+# defaults file for user_security
+admin_group: dba_admins
+
+managed_users:
+  - name: dbadmin1
+    comment: " Primary Database Admin"
+    ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKey1 dbadmin1@lab"
+  - name: devops1 
+    comment: "Automation Engineer" 
+    ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKey2 devops1@lab"
+
+ssh_permit_root_login: "no"
+ssh_password_auth: "no" 

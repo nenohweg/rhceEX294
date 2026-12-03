@@ -1,0 +1,47 @@
+---
+- name: Install http package 
+  ansible.builtin.dnf:
+    name: httpd 
+    state: present 
+
+- name: Install chronyd
+  ansible.builtin.dnf:
+    name: chronyd
+    state: present
+
+- name: Install firewalld
+  ansible.builtin.dnf:
+    name: firewalld
+    state: present
+
+- name: ensure service firewalld has been started 
+  ansible.builtin.service:
+    name: firewalld 
+    state: started 
+
+- name: ensure service chronyd has been started 
+  ansible.builtin.service:
+    name: chronyd 
+    state: started 
+
+- name: ensure service httpd has been started 
+  ansible.builtin.service:
+    name: httpd 
+    state: started 
+
+
+- name: Permit httpd traffic in firewalld 
+  ansible.posix.firewalld:
+    service: httpd
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: deploy custom index from template 
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ apache_web_root }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart httpd     
